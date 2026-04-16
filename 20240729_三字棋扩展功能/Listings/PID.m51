@@ -1,0 +1,431 @@
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                    08/01/2024  13:29:09  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.2.0, INVOKED BY:
+D:\KEIL\C51\BIN\BL51.EXE .\Objects\mainfile.obj, .\Objects\timer.obj, .\Objects\oled.obj, .\Objects\Steer.obj, .\Objects
+>> \uart.obj, .\Objects\Delay.obj, .\Objects\carfunction.obj, .\Objects\portinit.obj, .\Objects\motor.obj, .\Objects\int
+>> n.obj TO .\Objects\PID REGFILE (.\Objects\PID.ORC) PRINT (.\Listings\PID.m51) RAMSIZE (256) DISABLEWARNING (16)
+
+
+MEMORY MODEL: COMPACT WITH FLOATING POINT ARITHMETIC
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\mainfile.obj (MAINFILE)
+  .\Objects\timer.obj (TIMER)
+  .\Objects\oled.obj (OLED)
+  .\Objects\Steer.obj (STEER)
+  .\Objects\uart.obj (UART)
+  .\Objects\Delay.obj (DELAY)
+  .\Objects\carfunction.obj (CARFUNCTION)
+  .\Objects\portinit.obj (PORTINIT)
+  .\Objects\motor.obj (MOTOR)
+  .\Objects\intn.obj (INTN)
+  D:\KEIL\C51\LIB\C51FPC.LIB (?C?FPADD)
+  D:\KEIL\C51\LIB\C51FPC.LIB (?C?FPMUL)
+  D:\KEIL\C51\LIB\C51FPC.LIB (?C?FPCMP)
+  D:\KEIL\C51\LIB\C51FPC.LIB (?C?FPNEG)
+  D:\KEIL\C51\LIB\C51FPC.LIB (?C?FCAST)
+  D:\KEIL\C51\LIB\C51FPC.LIB (?C?CASTF)
+  D:\KEIL\C51\LIB\C51FPC.LIB (?C?FPGETOPN)
+  D:\KEIL\C51\LIB\C51C.LIB (?C_STARTUP)
+  D:\KEIL\C51\LIB\C51C.LIB (?C?CLDPTR)
+  D:\KEIL\C51\LIB\C51C.LIB (?C?CLDOPTR)
+  D:\KEIL\C51\LIB\C51C.LIB (?C?LMUL)
+  D:\KEIL\C51\LIB\C51C.LIB (?C?ULDIV)
+  D:\KEIL\C51\LIB\C51C.LIB (?C?LNEG)
+  D:\KEIL\C51\LIB\C51C.LIB (?C?SLCMP)
+  D:\KEIL\C51\LIB\C51C.LIB (?C?ULCMP)
+  D:\KEIL\C51\LIB\C51C.LIB (?C?LSTXDATA)
+  D:\KEIL\C51\LIB\C51C.LIB (?C?LSTPDATA)
+  D:\KEIL\C51\LIB\C51C.LIB (?C?LSTKXDATA)
+  D:\KEIL\C51\LIB\C51C.LIB (?C?LSTKPDATA)
+  D:\KEIL\C51\LIB\C51C.LIB (?C_INIT)
+
+
+LINK MAP OF MODULE:  .\Objects\PID (MAINFILE)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0001H     UNIT         ?DT?CARFUNCTION
+                    0009H     0017H                  *** GAP ***
+            BIT     0020H.0   0000H.2   UNIT         ?BI?MAINFILE
+            BIT     0020H.2   0000H.2   UNIT         ?BI?UART
+                    0020H.4   0000H.4                *** GAP ***
+            IDATA   0021H     0001H     UNIT         ?STACK
+
+            * * * * * * *  X D A T A   M E M O R Y  * * * * * * *
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  08/01/2024  13:29:09  PAGE 2
+
+
+            XDATA   0000H     002EH     INPAGE       ?PD?MAINFILE
+            XDATA   002EH     001FH     INPAGE       ?PD?_OLED_SHOWFLOAT?OLED
+            XDATA   004DH     0007H     INPAGE       ?PD?_SETPWM2?STEER
+            XDATA   0054H     0007H     INPAGE       ?PD?_SETPWM3?STEER
+            XDATA   005BH     0004H     INPAGE       ?PD?MOTOR
+            XDATA   005FH     0024H     INPAGE       _PDATA_GROUP_
+            XDATA   0083H     020AH     UNIT         ?XD?UART
+            XDATA   028DH     002AH     UNIT         ?XD?MAINFILE
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+            CODE    0003H     0003H     ABSOLUTE     
+            CODE    0006H     0001H     UNIT         ?PR?INT0_A?MAINFILE
+                    0007H     0004H                  *** GAP ***
+            CODE    000BH     0003H     ABSOLUTE     
+            CODE    000EH     000BH     UNIT         ?PR?_DELAY_10US?DELAY
+                    0019H     0002H                  *** GAP ***
+            CODE    001BH     0003H     ABSOLUTE     
+                    001EH     0005H                  *** GAP ***
+            CODE    0023H     0003H     ABSOLUTE     
+            CODE    0026H     001DH     UNIT         ?PR?IIC_START?OLED
+            CODE    0043H     0003H     ABSOLUTE     
+            CODE    0046H     0053H     UNIT         ?PR?CONTROLOFBACK?MAINFILE
+                    0099H     0002H                  *** GAP ***
+            CODE    009BH     0003H     ABSOLUTE     
+            CODE    009EH     0818H     UNIT         ?CO?OLED
+            CODE    08B6H     0541H     UNIT         ?C?LIB_CODE
+            CODE    0DF7H     0300H     UNIT         ?CO?CARFUNCTION
+            CODE    10F7H     02F0H     UNIT         ?PR?_OLED_SHOWFLOAT?OLED
+            CODE    13E7H     02E2H     UNIT         ?PR?CONTROLOFZL?MAINFILE
+            CODE    16C9H     02A3H     UNIT         ?PR?CONTROLOFUART?MAINFILE
+            CODE    196CH     01C7H     UNIT         ?PR?MAIN?MAINFILE
+            CODE    1B33H     00FDH     UNIT         ?PR?TIMER0?MAINFILE
+            CODE    1C30H     00FDH     UNIT         ?PR?TIMER1?MAINFILE
+            CODE    1D2DH     00EFH     UNIT         ?PR?_OLED_SHOWCHAR?OLED
+            CODE    1E1CH     00E1H     UNIT         ?PR?OLED_INIT?OLED
+            CODE    1EFDH     00C3H     UNIT         ?PR?_OLED_SHOWNUM?OLED
+            CODE    1FC0H     00BCH     UNIT         ?C_INITSEG
+            CODE    207CH     009FH     UNIT         ?PR?TIMER3?MAINFILE
+            CODE    211BH     009AH     UNIT         ?PR?XH_INIT?MAINFILE
+            CODE    21B5H     0095H     UNIT         ?PR?_SETPWM0?STEER
+            CODE    224AH     0095H     UNIT         ?PR?_SETPWM1?STEER
+            CODE    22DFH     0095H     UNIT         ?PR?_SETPWM2?STEER
+            CODE    2374H     0095H     UNIT         ?PR?_SETPWM3?STEER
+            CODE    2409H     008DH     UNIT         ?PR?CONTROLOFUNIT_Y?MAINFILE
+            CODE    2496H     008DH     UNIT         ?PR?CONTROLOFUNIT_X?MAINFILE
+            CODE    2523H     008CH     UNIT         ?C_C51STARTUP
+            CODE    25AFH     007CH     UNIT         ?PR?SHOWOFUINT?MAINFILE
+            CODE    262BH     007CH     UNIT         ?PR?_OLED_SHOWSTRING?OLED
+            CODE    26A7H     0074H     UNIT         ?PR?UART1?UART
+            CODE    271BH     0073H     UNIT         ?PR?COMMANDOFX?MAINFILE
+            CODE    278EH     0073H     UNIT         ?PR?COMMANDOFY?MAINFILE
+            CODE    2801H     006BH     UNIT         ?PR?_UART2_SENDDATA?UART
+            CODE    286CH     0068H     UNIT         ?PR?CONTROLOFRELEASE?MAINFILE
+            CODE    28D4H     0067H     UNIT         ?PR?UART2?UART
+            CODE    293BH     0056H     UNIT         ?PR?CONTROLOFCAPTURE?MAINFILE
+            CODE    2991H     0051H     UNIT         ?PR?OLED_CLEAR?OLED
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  08/01/2024  13:29:09  PAGE 3
+
+
+            CODE    29E2H     0049H     UNIT         ?PR?_OLED_POW?OLED
+            CODE    2A2BH     0046H     UNIT         ?PR?INITIALTIMER0_4?TIMER
+            CODE    2A71H     0044H     UNIT         ?PR?PORT_INIT?PORTINIT
+            CODE    2AB5H     0042H     UNIT         ?PR?_WRITE_IIC_BYTE?OLED
+            CODE    2AF7H     0036H     UNIT         ?PR?_OLED_SET_POS?OLED
+            CODE    2B2DH     002DH     UNIT         ?PR?MOTORINIT?CARFUNCTION
+            CODE    2B5AH     002CH     UNIT         ?PR?PWM0_INIT?STEER
+            CODE    2B86H     002CH     UNIT         ?PR?PWM1_INIT?STEER
+            CODE    2BB2H     002CH     UNIT         ?PR?PWM2_INIT?STEER
+            CODE    2BDEH     002CH     UNIT         ?PR?PWM3_INIT?STEER
+            CODE    2C0AH     0021H     UNIT         ?PR?_WRITE_IIC_COMMAND?OLED
+            CODE    2C2BH     0021H     UNIT         ?PR?_WRITE_IIC_DATA?OLED
+            CODE    2C4CH     0020H     UNIT         ?CO?MAINFILE
+            CODE    2C6CH     001EH     UNIT         ?PR?CONTROLOFUARTAFTERBACK?MAINFILE
+            CODE    2C8AH     001EH     UNIT         ?PR?UART_INIT?UART
+            CODE    2CA8H     0018H     UNIT         ?PR?_DELAY_1MS?DELAY
+            CODE    2CC0H     0016H     UNIT         ?PR?IIC_STOP?OLED
+            CODE    2CD6H     0013H     UNIT         ?PR?_UART1_SENDSTR?UART
+            CODE    2CE9H     0012H     UNIT         ?PR?INIT_TIME3?TIMER
+            CODE    2CFBH     0012H     UNIT         ?PR?INIT_TIME4?TIMER
+            CODE    2D0DH     0012H     UNIT         ?PR?_OLED_WR_BYTE?OLED
+            CODE    2D1FH     0012H     UNIT         ?PR?_UART2_SENDBYTE?UART
+            CODE    2D31H     000FH     UNIT         ?PR?IIC_WAIT_ACK?OLED
+            CODE    2D40H     000EH     UNIT         ?PR?_UART1_SENDBYTE?UART
+            CODE    2D4EH     0007H     UNIT         ?PR?INT0OFINIT?INTN
+            CODE    2D55H     0007H     UNIT         ?PR?INT1OFINIT?INTN
+            CODE    2D5CH     0006H     UNIT         ?PR?INT4OFINIT?INTN
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\PID (MAINFILE)
+
+
+SEGMENT                                       PDATA_GROUP
+  +--> CALLED SEGMENT                       START    LENGTH
+-----------------------------------------------------------
+?PR?TIMER3?MAINFILE                         -----    -----
+  +--> ?CO?MAINFILE
+  +--> ?PR?_OLED_SHOWSTRING?OLED
+  +--> ?PR?_OLED_SHOWNUM?OLED
+
+?PR?_OLED_SHOWSTRING?OLED                   0071H    0007H
+  +--> ?PR?_OLED_SHOWCHAR?OLED
+
+?PR?_OLED_SHOWCHAR?OLED                     007DH    0005H
+  +--> ?PR?_OLED_SET_POS?OLED
+  +--> ?CO?OLED
+  +--> ?PR?_OLED_WR_BYTE?OLED
+
+?PR?_OLED_SET_POS?OLED                      -----    -----
+  +--> ?PR?_OLED_WR_BYTE?OLED
+
+?PR?_OLED_WR_BYTE?OLED                      -----    -----
+  +--> ?PR?_WRITE_IIC_DATA?OLED
+  +--> ?PR?_WRITE_IIC_COMMAND?OLED
+
+?PR?_WRITE_IIC_DATA?OLED                    -----    -----
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  08/01/2024  13:29:09  PAGE 4
+
+
+  +--> ?PR?IIC_START?OLED
+  +--> ?PR?_WRITE_IIC_BYTE?OLED
+  +--> ?PR?IIC_WAIT_ACK?OLED
+  +--> ?PR?IIC_STOP?OLED
+
+?PR?_WRITE_IIC_COMMAND?OLED                 -----    -----
+  +--> ?PR?IIC_START?OLED
+  +--> ?PR?_WRITE_IIC_BYTE?OLED
+  +--> ?PR?IIC_WAIT_ACK?OLED
+  +--> ?PR?IIC_STOP?OLED
+
+?PR?_OLED_SHOWNUM?OLED                      0071H    000CH
+  +--> ?PR?_OLED_POW?OLED
+  +--> ?PR?_OLED_SHOWCHAR?OLED
+
+?PR?_OLED_POW?OLED                          007DH    0006H
+
+*** NEW ROOT ***************************************************
+
+?C_C51STARTUP                               -----    -----
+  +--> ?PR?MAIN?MAINFILE
+  +--> ?C_INITSEG
+
+?PR?MAIN?MAINFILE                           -----    -----
+  +--> ?PR?PORT_INIT?PORTINIT
+  +--> ?PR?XH_INIT?MAINFILE
+  +--> ?PR?PWM0_INIT?STEER
+  +--> ?PR?INT0OFINIT?INTN
+  +--> ?PR?UART_INIT?UART
+  +--> ?PR?INITIALTIMER0_4?TIMER
+  +--> ?PR?INIT_TIME3?TIMER
+  +--> ?PR?_SETPWM1?STEER
+  +--> ?PR?_SETPWM0?STEER
+  +--> ?PR?OLED_INIT?OLED
+  +--> ?PR?OLED_CLEAR?OLED
+  +--> ?CO?MAINFILE
+  +--> ?PR?_OLED_SHOWSTRING?OLED
+  +--> ?PR?_OLED_SHOWNUM?OLED
+  +--> ?PR?SHOWOFUINT?MAINFILE
+  +--> ?PR?_DELAY_1MS?DELAY
+  +--> ?PR?CONTROLOFZL?MAINFILE
+  +--> ?PR?COMMANDOFX?MAINFILE
+  +--> ?PR?COMMANDOFY?MAINFILE
+  +--> ?PR?CONTROLOFCAPTURE?MAINFILE
+  +--> ?PR?CONTROLOFRELEASE?MAINFILE
+  +--> ?PR?CONTROLOFUART?MAINFILE
+  +--> ?PR?CONTROLOFBACK?MAINFILE
+  +--> ?PR?CONTROLOFUARTAFTERBACK?MAINFILE
+  +--> ?PR?CONTROLOFUNIT_X?MAINFILE
+  +--> ?PR?CONTROLOFUNIT_Y?MAINFILE
+
+?PR?_SETPWM1?STEER                          0071H    0007H
+
+?PR?_SETPWM0?STEER                          0071H    0007H
+
+?PR?OLED_INIT?OLED                          -----    -----
+  +--> ?PR?_OLED_WR_BYTE?OLED
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  08/01/2024  13:29:09  PAGE 5
+
+
+
+?PR?OLED_CLEAR?OLED                         0071H    0001H
+  +--> ?PR?_OLED_WR_BYTE?OLED
+
+?PR?SHOWOFUINT?MAINFILE                     -----    -----
+  +--> ?CO?MAINFILE
+  +--> ?PR?_OLED_SHOWSTRING?OLED
+  +--> ?PR?_OLED_SHOWNUM?OLED
+
+?PR?_DELAY_1MS?DELAY                        -----    -----
+  +--> ?PR?_DELAY_10US?DELAY
+
+?PR?CONTROLOFZL?MAINFILE                    -----    -----
+  +--> ?PR?_UART1_SENDBYTE?UART
+  +--> ?PR?SHOWOFUINT?MAINFILE
+
+?PR?CONTROLOFCAPTURE?MAINFILE               -----    -----
+  +--> ?PR?_DELAY_1MS?DELAY
+  +--> ?PR?_SETPWM1?STEER
+  +--> ?PR?_SETPWM0?STEER
+  +--> ?PR?_UART1_SENDBYTE?UART
+
+?PR?CONTROLOFRELEASE?MAINFILE               -----    -----
+  +--> ?PR?_DELAY_1MS?DELAY
+  +--> ?PR?_SETPWM1?STEER
+  +--> ?PR?_SETPWM0?STEER
+  +--> ?PR?_UART1_SENDBYTE?UART
+
+?PR?CONTROLOFUART?MAINFILE                  -----    -----
+  +--> ?PR?_UART1_SENDBYTE?UART
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\PID (MAINFILE)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        ?C?FPADD
+  C:08BDH         PUBLIC        ?C?FPADD
+  C:08B9H         PUBLIC        ?C?FPSUB
+  -------         ENDMOD        ?C?FPADD
+
+  -------         MODULE        ?C?FPMUL
+  C:09AEH         PUBLIC        ?C?FPMUL
+  -------         ENDMOD        ?C?FPMUL
+
+  -------         MODULE        ?C?FPCMP
+  C:0AB6H         PUBLIC        ?C?FPCMP
+  C:0AB4H         PUBLIC        ?C?FPCMP3
+  -------         ENDMOD        ?C?FPCMP
+
+  -------         MODULE        ?C?FPNEG
+  C:0B2DH         PUBLIC        ?C?FPNEG
+  -------         ENDMOD        ?C?FPNEG
+
+  -------         MODULE        ?C?FCAST
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  08/01/2024  13:29:09  PAGE 6
+
+
+  C:0B48H         PUBLIC        ?C?FCASTC
+  C:0B43H         PUBLIC        ?C?FCASTI
+  C:0B3EH         PUBLIC        ?C?FCASTL
+  -------         ENDMOD        ?C?FCAST
+
+  -------         MODULE        ?C?CASTF
+  C:0B7CH         PUBLIC        ?C?CASTF
+  -------         ENDMOD        ?C?CASTF
+
+  -------         MODULE        ?C?CLDPTR
+  C:0BFDH         PUBLIC        ?C?CLDPTR
+  -------         ENDMOD        ?C?CLDPTR
+
+  -------         MODULE        ?C?CLDOPTR
+  C:0C16H         PUBLIC        ?C?CLDOPTR
+  -------         ENDMOD        ?C?CLDOPTR
+
+  -------         MODULE        ?C?LMUL
+  C:0C43H         PUBLIC        ?C?LMUL
+  -------         ENDMOD        ?C?LMUL
+
+  -------         MODULE        ?C?ULDIV
+  C:0CCEH         PUBLIC        ?C?ULDIV
+  -------         ENDMOD        ?C?ULDIV
+
+  -------         MODULE        ?C?LNEG
+  C:0D60H         PUBLIC        ?C?LNEG
+  -------         ENDMOD        ?C?LNEG
+
+  -------         MODULE        ?C?SLCMP
+  C:0D6EH         PUBLIC        ?C?SLCMP
+  -------         ENDMOD        ?C?SLCMP
+
+  -------         MODULE        ?C?ULCMP
+  C:0D84H         PUBLIC        ?C?ULCMP
+  -------         ENDMOD        ?C?ULCMP
+
+  -------         MODULE        ?C?LSTXDATA
+  C:0D95H         PUBLIC        ?C?LSTXDATA
+  -------         ENDMOD        ?C?LSTXDATA
+
+  -------         MODULE        ?C?LSTPDATA
+  C:0DA1H         PUBLIC        ?C?LSTPDATA
+  -------         ENDMOD        ?C?LSTPDATA
+
+  -------         MODULE        ?C?LSTKXDATA
+  C:0DADH         PUBLIC        ?C?LSTKXDATA
+  -------         ENDMOD        ?C?LSTKXDATA
+
+  -------         MODULE        ?C?LSTKPDATA
+  C:0DDEH         PUBLIC        ?C?LSTKPDATA
+  -------         ENDMOD        ?C?LSTKPDATA
+
+
+
+FUNCTION REGISTER MASKS
+
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  08/01/2024  13:29:09  PAGE 7
+
+
+
+FUNCTION . . . . . . . . . REG MASK
+-----------------------------------
+
+CONTROLOFBACK. . . . . . . @0xff8f
+CONTROLOFUARTAFTERBACK . . @0xe080
+IIC_START. . . . . . . . . @0xc000
+IIC_STOP . . . . . . . . . @0xc000
+IIC_WAIT_ACK . . . . . . . @0xc000
+INITIALTIMER0_4. . . . . . @0xe000
+INIT_TIME3 . . . . . . . . @0xe000
+INIT_TIME4 . . . . . . . . @0xc000
+INT0OFINIT . . . . . . . . @0x8000
+INT0_A . . . . . . . . . . @0x8000
+INT1OFINIT . . . . . . . . @0xc000
+INT4OFINIT . . . . . . . . @0xc000
+MOTORINIT. . . . . . . . . @0xe000
+OLED_CLEAR . . . . . . . . @0xf0ff
+OLED_INIT. . . . . . . . . @0xf03f
+PORT_INIT. . . . . . . . . @0xe000
+PWM0_INIT. . . . . . . . . @0xe300
+PWM1_INIT. . . . . . . . . @0xe300
+PWM2_INIT. . . . . . . . . @0xe300
+PWM3_INIT. . . . . . . . . @0xe300
+UART1. . . . . . . . . . . @0xf303
+UART2. . . . . . . . . . . @0xf303
+UART_INIT. . . . . . . . . @0xc000
+XH_INIT. . . . . . . . . . @0xe000
+_DELAY_10US. . . . . . . . @0xe00b
+_DELAY_1MS . . . . . . . . @0xe03b
+_OLED_SET_POS. . . . . . . @0xf07f
+_OLED_SHOWCHAR . . . . . . @0xf7ff
+_OLED_SHOWSTRING . . . . . @0xf7ff
+_OLED_WR_BYTE. . . . . . . @0xf03f
+_UART1_SENDBYTE. . . . . . @0xc000
+_UART1_SENDSTR . . . . . . @0xf361
+_UART2_SENDBYTE. . . . . . @0xe000
+_UART2_SENDDATA. . . . . . @0xf303
+_WRITE_IIC_BYTE. . . . . . @0xf007
+_WRITE_IIC_COMMAND . . . . @0xf00f
+_WRITE_IIC_DATA. . . . . . @0xf00f
+
+*** WARNING L15: MULTIPLE CALL TO SEGMENT
+    SEGMENT: ?PR?_OLED_SHOWSTRING?OLED
+    CALLER1: ?PR?TIMER3?MAINFILE
+    CALLER2: ?C_C51STARTUP
+
+*** WARNING L15: MULTIPLE CALL TO SEGMENT
+    SEGMENT: ?PR?_OLED_SHOWCHAR?OLED
+    CALLER1: ?PR?TIMER3?MAINFILE
+    CALLER2: ?C_C51STARTUP
+
+*** WARNING L15: MULTIPLE CALL TO SEGMENT
+    SEGMENT: ?PR?_OLED_SHOWNUM?OLED
+    CALLER1: ?PR?TIMER3?MAINFILE
+    CALLER2: ?C_C51STARTUP
+
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  08/01/2024  13:29:09  PAGE 8
+
+
+*** WARNING L15: MULTIPLE CALL TO SEGMENT
+    SEGMENT: ?PR?_OLED_POW?OLED
+    CALLER1: ?PR?TIMER3?MAINFILE
+    CALLER2: ?C_C51STARTUP
+
+Program Size: data=10.4 xdata=695 code=11605
+LINK/LOCATE RUN COMPLETE.  4 WARNING(S),  0 ERROR(S)

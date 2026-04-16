@@ -1,0 +1,153 @@
+C51 COMPILER V9.59.0.0   STEER                                                             08/01/2024 12:07:39 PAGE 1   
+
+
+C51 COMPILER V9.59.0.0, COMPILATION OF MODULE STEER
+OBJECT MODULE PLACED IN .\Objects\Steer.obj
+COMPILER INVOKED BY: D:\Keil\C51\BIN\C51.EXE Steer.c COMPACT OPTIMIZE(7,SPEED) REGFILE(.\Objects\PID.ORC) BROWSE PRINT(.
+                    -\Listings\Steer.lst) TABS(2) OBJECT(.\Objects\Steer.obj)
+
+line level    source
+
+   1          #include "Steer.h"
+   2          #include "oled.h"
+   3          //0.5ms-------------0度； 2.5% 对应函数中占空比为250μs 790
+   4          //1.0ms------------45度； 5.0% 对应函数中占空比为500μs 1580
+   5          //1.5ms------------90度； 7.5% 对应函数中占空比为750μs 2370
+   6          //2.0ms-----------135度； 10.0% 对应函数中占空比为1000μs 3160
+   7          //2.5ms-----------180度； 12.5% 对应函数中占空比为1250μs 3950
+   8          
+   9          void PWM0_Init(void)
+  10          {
+  11   1        PWMSET=0x01; //使能PWM模块
+  12   1        P_SW2=0x80; //允许访问XFR （PWMC在xram中）
+  13   1        
+  14   1        PWMCKS=0x06; //选择PWM时钟为 SYSclk/7
+  15   1        PWMC=0x7b6d; //设置PWM计数器为 31597
+  16   1        PWM0T1=0; //设置PWM低电平计数器值
+  17   1        PWM0T2=0; //设置PWM高电平计数器值
+  18   1      
+  19   1        PWM0CR=0x80; //使能PWM0
+  20   1        PWMCFG = 0x01; //PWM计时器开始计数
+  21   1        P_SW2=0; //禁止访问XFR
+  22   1      }
+  23          
+  24          //1580 Left       790
+  25          //2125
+  26          //2398
+  27          //2670 Straight   
+  28          //2900
+  29          //3130
+  30          //3590 Right      3590
+  31          
+  32          void setPWM0(unsigned char degrees)
+  33          {
+  34   1        float floatReg = 11.166666;   //(3590-1580)/180;11.166666   (3590-790)/180 = 15.5555555 
+  35   1        uint intReg = 1580;  //0.5ms of 20ms
+  36   1        if( degrees >= 180)   {degrees = 180;}
+  37   1        floatReg *= degrees;
+  38   1        intReg += floatReg;
+  39   1        intReg += 10;    //校准用
+  40   1        //OLED_ShowNum(0,1,intReg,4,16);
+  41   1        
+  42   1        P_SW2=0x80;PWM0T1 = intReg;P_SW2=0;
+  43   1      }
+  44          
+  45          void PWM1_Init(void)
+  46          {
+  47   1        PWMSET=0x01; //使能PWM模块
+  48   1        P_SW2=0x80; //允许访问XFR （PWMC在xram中）
+  49   1        
+  50   1        PWMCKS=0x06; //选择PWM时钟为 SYSclk/7
+  51   1        PWMC=0x7b6d; //设置PWM计数器为 31597
+  52   1        PWM1T1=0; //设置PWM低电平计数器值
+  53   1        PWM1T2=0; //设置PWM高电平计数器值
+  54   1      
+C51 COMPILER V9.59.0.0   STEER                                                             08/01/2024 12:07:39 PAGE 2   
+
+  55   1        PWM1CR=0x80; //使能PWM0
+  56   1        PWMCFG = 0x01; //PWM计时器开始计数
+  57   1        P_SW2=0; //禁止访问XFR
+  58   1      }
+  59          void setPWM1(unsigned char degrees)
+  60          {
+  61   1        float floatReg = 11.166666;   //(3590-1580)/180;
+  62   1        uint intReg = 1580;  //0.5ms of 20ms
+  63   1        if( degrees >= 180)   {degrees = 180;}
+  64   1        floatReg *= degrees;
+  65   1        intReg += floatReg;
+  66   1        intReg += 10;    //校准用
+  67   1        //OLED_ShowNum(0,0,intReg,4,16);
+  68   1        
+  69   1        P_SW2=0x80;PWM1T1 = intReg;P_SW2=0;
+  70   1      }
+  71          
+  72          void PWM2_Init(void)
+  73          {
+  74   1        PWMSET=0x01; //使能PWM模块
+  75   1        P_SW2=0x80; //允许访问XFR （PWMC在xram中）
+  76   1        
+  77   1        PWMCKS=0x06; //选择PWM时钟为 SYSclk/7
+  78   1        PWMC=0x7b6d; //设置PWM计数器为 31597
+  79   1        PWM2T1=0; //设置PWM低电平计数器值
+  80   1        PWM2T2=0; //设置PWM高电平计数器值
+  81   1      
+  82   1        PWM2CR=0x80; //使能PWM2
+  83   1        PWMCFG = 0x01; //PWM计时器开始计数
+  84   1        P_SW2=0; //禁止访问XFR
+  85   1      
+  86   1      }
+  87          void setPWM2(unsigned char degrees)
+  88          {
+  89   1        float floatReg = 11.166666;   //(3590-1580)/180;
+  90   1        uint intReg = 1580;  //0.5ms of 20ms
+  91   1        if( degrees >= 180)   {degrees = 180;}
+  92   1        floatReg *= degrees;
+  93   1        intReg += floatReg;
+  94   1        intReg += 10;    //校准用
+  95   1        //OLED_ShowNum(0,0,intReg,4,16);
+  96   1        
+  97   1        P_SW2=0x80;PWM2T1 = intReg;P_SW2=0;
+  98   1      }
+  99          void PWM3_Init(void)
+ 100          {
+ 101   1        PWMSET=0x01; //使能PWM模块
+ 102   1        P_SW2=0x80; //允许访问XFR （PWMC在xram中）
+ 103   1        
+ 104   1        PWMCKS=0x06; //选择PWM时钟为 SYSclk/7
+ 105   1        PWMC=0x7b6d; //设置PWM计数器为 31597
+ 106   1        PWM3T1=0; //设置PWM低电平计数器值
+ 107   1        PWM3T2=0; //设置PWM高电平计数器值
+ 108   1      
+ 109   1        PWM3CR=0x80; //使能PWM3
+ 110   1        PWMCFG = 0x01; //PWM计时器开始计数
+ 111   1        P_SW2=0; //禁止访问XFR
+ 112   1      
+ 113   1      }
+ 114          void setPWM3(unsigned char degrees)
+ 115          {
+ 116   1        float floatReg = 11.166666;   //(3590-1580)/180;
+C51 COMPILER V9.59.0.0   STEER                                                             08/01/2024 12:07:39 PAGE 3   
+
+ 117   1        uint intReg = 1580;  //0.5ms of 20ms
+ 118   1        if( degrees >= 180)   {degrees = 180;}
+ 119   1        floatReg *= degrees;
+ 120   1        intReg += floatReg;
+ 121   1        intReg += 10;    //校准用
+ 122   1        //OLED_ShowNum(0,0,intReg,4,16);
+ 123   1        
+ 124   1        P_SW2=0x80;PWM3T1 = intReg;P_SW2=0;
+ 125   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    772    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----      28
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

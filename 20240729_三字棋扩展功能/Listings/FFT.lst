@@ -1,0 +1,251 @@
+C51 COMPILER V9.59.0.0   FFT                                                               01/21/2024 11:46:00 PAGE 1   
+
+
+C51 COMPILER V9.59.0.0, COMPILATION OF MODULE FFT
+OBJECT MODULE PLACED IN .\Objects\FFT.obj
+COMPILER INVOKED BY: D:\Keil\C51\BIN\C51.EXE FFT.c COMPACT OPTIMIZE(7,SPEED) REGFILE(.\Objects\PID.ORC) BROWSE PRINT(.\L
+                    -istings\FFT.lst) TABS(2) OBJECT(.\Objects\FFT.obj)
+
+line level    source
+
+   1          #include <math.h>
+   2          #include "FFT.h"
+   3           
+   4          extern xdata complex_of_N_FFT data_of_N_FFT[N_FFT];     //定义存储单元，原始数据与负数结果均使用之 
+   5          //extern xdata ElemType SIN_TABLE_of_N_FFT[Npart4_of_N_FFT+1];
+   6          extern xdata complex_of_N_FFT Result_of_N_FFT[N_FFT];   //定义存储单元，存放计算后的幅值及相位角
+   7           
+   8          //创建正弦函数表 
+   9          //extern void CREATE_SIN_TABLE(void)
+  10          //{
+  11          //  int i=0; 
+  12          //  for(i=0; i<=Npart4_of_N_FFT; i++)
+  13          //  {
+  14          //    SIN_TABLE_of_N_FFT[i] = sin(PI*i/Npart2_of_N_FFT);//SIN_TABLE[i] = sin(PI2*i/N);
+  15          //  }
+  16          //}
+  17          //8点采样
+  18          //float code SIN_TABLE_of_N_FFT[3] = {0.0,0.707106,1.0};
+  19          ////16点采样
+  20          //float code SIN_TABLE_of_N_FFT[5] = {0.0,0.382683,0.707106,0.923879,1.0};
+  21          ////32点采样
+  22          //float code SIN_TABLE_of_N_FFT[9] = {0.0,0.195090,0.382683,0.555570,0.707106,0.831469,0.923879,0.980785,1
+             -.0};
+  23          //64点采样
+  24          float code SIN_TABLE_of_N_FFT[17] = {0.0,0.098017,0.195090,0.290284,0.382683,0.471396,0.555570,0.634393,0.
+             -707106,                                    0.773010,0.831469,0.881921,0.923879,0.956940,0.980785,0.995184,1.0};
+  25          ////128点采样
+  26          //float code SIN_TABLE_of_N_FFT[33] = {0.0,0.049067,0.098017,0.146730,0.195090,0.242980,0.290284,0.336889,
+             -0.382683,
+  27          //                                      0.427555,0.471396,0.514102,0.555570,0.595699,0.634393,0.671558,0.707106,
+  28          //                                      0.740951,0.773010,0.803207,0.831469,0.857728,0.881921,0.903989,0.923879,
+  29          //                                      0.941544,0.956940,0.970031,0.980785,0.989176,0.995184,0.998795,1.0};
+  30          //256点采样
+  31          //float code SIN_TABLE_of_N_FFT[65] = {0.0,0.024541,0.049067,0.073564,0.098017,0.122410,0.146730,0.170961,
+             -0.195090,
+  32          //                                      0.219101,0.242980,0.266712,0.290284,0.313681,0.336889,0.359895,0.382683,
+  33          //                                      0.405241,0.427555,0.449611,0.471396,0.492898,0.514102,0.534997,0.555570,
+  34          //                                      0.575808,0.595699,0.615231,0.634394,0.653172,0.671558,0.689540,0.707106,
+  35          //                                      0.724247,0.740951,0.757208,0.773010,0.788346,0.803207,0.817584,0.831469,
+  36          //                                      0.844853,0.857728,0.870086,0.881921,0.893224,0.903989,0.914209,0.923879,
+  37          //                                      0.933992,0.941544,0.949528,0.956940,0.963776,0.970031,0.975702,0.980785,
+  38          //                                      0.985277,0.989176,0.992479,0.995184,0.997290,0.998795,0.999698,1.0};
+  39          //  
+  40          ElemType Sin_find(ElemType x)
+  41          {
+  42   1          int i = (int)(N_FFT*x);//注意：i已经转化为0~N之间的整数了！ 
+  43   1          i = i>>1;// i = i / 2;
+  44   1          if(i>Npart4_of_N_FFT)
+  45   1          {//根据FFT相关公式，sin()参数不会超过PI， 即i不会超过N/2 
+  46   2              i = Npart2_of_N_FFT - i;//i = i - 2*(i-Npart4);
+  47   2          } 
+  48   1          return SIN_TABLE_of_N_FFT[i];
+  49   1      }
+  50          ElemType Cos_find(ElemType x)
+C51 COMPILER V9.59.0.0   FFT                                                               01/21/2024 11:46:00 PAGE 2   
+
+  51          {
+  52   1          int i = (int)(N_FFT*x);//注意：i已经转化为0~N之间的整数了！ 
+  53   1          i = i>>1;
+  54   1          if(i < Npart4_of_N_FFT ) 
+  55   1          { //不会超过N/2 
+  56   2              //i = Npart4 - i;
+  57   2              return SIN_TABLE_of_N_FFT[Npart4_of_N_FFT - i];
+  58   2          } 
+  59   1          else //i > Npart4 && i < N/2 
+  60   1          {
+  61   2              //i = i - Npart4;
+  62   2              return -SIN_TABLE_of_N_FFT[i - Npart4_of_N_FFT];
+  63   2          }
+  64   1      }
+  65           
+  66          //变址 
+  67          void ChangeSeat(complex_of_N_FFT *DataInput)
+  68          {
+  69   1        int nextValue,nextM,i,k,j=0;
+  70   1        complex_of_N_FFT temp;
+  71   1        
+  72   1        nextValue=N_FFT/2;     //变址运算，即把自然顺序变成倒位序，采用雷德算法
+  73   1        nextM=N_FFT-1;
+  74   1        i=0;
+  75   1        while(i<nextM)
+  76   1        {
+  77   2      //    for (i=0;i<nextM;i++)
+  78   2      //    {
+  79   2            if (i<j)          //如果i<j,即进行变址
+  80   2            {
+  81   3              temp=DataInput[j];
+  82   3              DataInput[j]=DataInput[i];
+  83   3              DataInput[i]=temp;
+  84   3            }
+  85   2            k=nextValue;                //求j的下一个倒位序
+  86   2            while (k<=j)        //如果k<=j,表示j的最高位为1
+  87   2            {
+  88   3              j=j-k;          //把最高位变成0
+  89   3              k=k/2;          //k/2，比较次高位，依次类推，逐个比较，直到某个位为0
+  90   3            }
+  91   2            j=j+k;            //把0改为1
+  92   2            i = i+1;
+  93   2        }                                       
+  94   1      }                                           
+  95           
+  96          //FFT运算函数 
+  97          extern void FFT(void)
+  98          {
+  99   1        int L=0,B=0,J=0,K=0;
+ 100   1        int step=0, KB=0;
+ 101   1        //ElemType P=0;
+ 102   1        ElemType angle;
+ 103   1        complex_of_N_FFT W,Temp_XX;
+ 104   1        
+ 105   1        ChangeSeat(data_of_N_FFT);//变址 
+ 106   1        //CREATE_SIN_TABLE();
+ 107   1        for(L=1; L<=M_of_N_FFT; L++)
+ 108   1        {
+ 109   2          step = 1<<L;//2^L
+ 110   2          B = step>>1;//B=2^(L-1)
+ 111   2          for(J=0; J<B; J++)
+ 112   2          {
+C51 COMPILER V9.59.0.0   FFT                                                               01/21/2024 11:46:00 PAGE 3   
+
+ 113   3            //P = (1<<(M-L))*J;//P=2^(M-L) *J 
+ 114   3            angle = (double)J/B;      //这里还可以优化 
+ 115   3            W.imag =  -Sin_find(angle);   //用C++该函数课声明为inline 
+ 116   3            W.real =   Cos_find(angle);   //用C++该函数课声明为inline 
+ 117   3            //W.real =  cos(angle*PI);
+ 118   3            //W.imag = -sin(angle*PI);
+ 119   3            for(K=J; K<N_FFT; K=K+step)
+ 120   3            {
+ 121   4              KB = K + B;
+ 122   4              //Temp_XX = XX_complex(data[KB],W);
+ 123   4              //用下面两行直接计算复数乘法，省去函数调用开销 
+ 124   4              Temp_XX.real = data_of_N_FFT[KB].real * W.real-data_of_N_FFT[KB].imag*W.imag;
+ 125   4              Temp_XX.imag = W.imag*data_of_N_FFT[KB].real + data_of_N_FFT[KB].imag*W.real;
+ 126   4              
+ 127   4              data_of_N_FFT[KB].real = data_of_N_FFT[K].real - Temp_XX.real;
+ 128   4              data_of_N_FFT[KB].imag = data_of_N_FFT[K].imag - Temp_XX.imag;
+ 129   4              
+ 130   4              data_of_N_FFT[K].real = data_of_N_FFT[K].real + Temp_XX.real;
+ 131   4              data_of_N_FFT[K].imag = data_of_N_FFT[K].imag + Temp_XX.imag;
+ 132   4            }
+ 133   3          }
+ 134   2        }
+ 135   1      }
+ 136           
+ 137          //IFFT运算函数 
+ 138          void IFFT(void)
+ 139          {
+ 140   1        int L=0,B=0,J=0,K=0;
+ 141   1        int step=0, KB=0;
+ 142   1        //ElemType P=0;
+ 143   1        ElemType angle;
+ 144   1        complex_of_N_FFT W,Temp_XX;
+ 145   1        
+ 146   1        ChangeSeat(data_of_N_FFT);//变址 
+ 147   1        //CREATE_SIN_TABLE();
+ 148   1        for(L=1; L<=M_of_N_FFT; L++)
+ 149   1        {
+ 150   2          step = 1<<L;//2^L
+ 151   2          B = step>>1;//B=2^(L-1)
+ 152   2          for(J=0; J<B; J++)
+ 153   2          {
+ 154   3            //P = (1<<(M-L))*J;//P=2^(M-L) *J 
+ 155   3            angle = (double)J/B;      //这里还可以优化 
+ 156   3            
+ 157   3            W.imag =   Sin_find(angle);   //用C++该函数课声明为inline 
+ 158   3            W.real =   Cos_find(angle);   //用C++该函数课声明为inline 
+ 159   3            //W.real =  cos(angle*PI);
+ 160   3            //W.imag = -sin(angle*PI);
+ 161   3            for(K=J; K<N_FFT; K=K+step)
+ 162   3            {
+ 163   4              KB = K + B;
+ 164   4              //Temp_XX = XX_complex(data[KB],W);
+ 165   4              //用下面两行直接计算复数乘法，省去函数调用开销 
+ 166   4              Temp_XX.real = data_of_N_FFT[KB].real * W.real-data_of_N_FFT[KB].imag*W.imag;
+ 167   4              Temp_XX.imag = W.imag*data_of_N_FFT[KB].real + data_of_N_FFT[KB].imag*W.real;
+ 168   4              
+ 169   4              data_of_N_FFT[KB].real = data_of_N_FFT[K].real - Temp_XX.real;
+ 170   4              data_of_N_FFT[KB].imag = data_of_N_FFT[K].imag - Temp_XX.imag;
+ 171   4              
+ 172   4              data_of_N_FFT[K].real = data_of_N_FFT[K].real + Temp_XX.real;
+ 173   4              data_of_N_FFT[K].imag = data_of_N_FFT[K].imag + Temp_XX.imag;
+ 174   4            }
+C51 COMPILER V9.59.0.0   FFT                                                               01/21/2024 11:46:00 PAGE 4   
+
+ 175   3          }
+ 176   2        }
+ 177   1      }
+ 178           
+ 179          //初始化FFT程序 
+ 180          //extern void Init_FFT(void)
+ 181          //{
+ 182          //  CREATE_SIN_TABLE();       //创建正弦函数表 
+ 183          //}
+ 184           
+ 185          //结束 FFT运算，释放相关内存 
+ 186          void Close_FFT(void)
+ 187          {
+ 188   1        
+ 189   1      }
+ 190           
+ 191          //计算幅值
+ 192          extern void Result(void) 
+ 193          {
+ 194   1        int i;
+ 195   1        float  float_reg_R,float_reg_I;
+ 196   1        for(i=0; i<N_FFT; i++) //n-N_FFT/2 n-N_FFT/4
+ 197   1        {
+ 198   2          if(i==0)      /*i!=0,计算各频点幅度有效值*/
+ 199   2         {
+ 200   3           float_reg_R = sqrt(data_of_N_FFT[i].real*data_of_N_FFT[i].real+data_of_N_FFT[i].imag*data_of_N_FFT[i].i
+             -mag)/(N_FFT);    // sqrt(x_R[i]*x_R[i]+x_I[i]*x_I[i])/(n)
+ 201   3           Result_of_N_FFT[i].real = float_reg_R; /*各频点幅度有效值*/
+ 202   3           data_of_N_FFT[i].real = 0;
+ 203   3           Result_of_N_FFT[i].imag = 0; /*各频点相位角*/
+ 204   3           
+ 205   3         }
+ 206   2         else       /*i=0,计算直流分量幅度有效值*/
+ 207   2           {
+ 208   3             float_reg_R = (sqrt(data_of_N_FFT[i].real*data_of_N_FFT[i].real + data_of_N_FFT[i].imag*data_of_N_FFT[
+             -i].imag)*2)/(N_FFT);// (sqrt(x_R[i]*x_R[i]+x_I[i]*x_I[i]) * 2)/(n)
+ 209   3             Result_of_N_FFT[i].real = float_reg_R; /*各频点幅度有效值*/
+ 210   3             float_reg_I =(atan(data_of_N_FFT[i].imag/data_of_N_FFT[i].real)/3.1415926) * 180;  //pi[i]
+ 211   3             Result_of_N_FFT[i].imag = float_reg_I; /*各频点相位角*/
+ 212   3           }    
+ 213   2        }
+ 214   1      
+ 215   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   3116    ----
+   CONSTANT SIZE    =     68    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----      99
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

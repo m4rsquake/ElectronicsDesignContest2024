@@ -1,0 +1,56 @@
+C51 COMPILER V9.59.0.0   ADC                                                               07/29/2024 17:14:20 PAGE 1   
+
+
+C51 COMPILER V9.59.0.0, COMPILATION OF MODULE ADC
+OBJECT MODULE PLACED IN .\Objects\adc.obj
+COMPILER INVOKED BY: D:\Keil\C51\BIN\C51.EXE adc.c COMPACT OPTIMIZE(7,SPEED) REGFILE(.\Objects\PID.ORC) BROWSE PRINT(.\L
+                    -istings\adc.lst) TABS(2) OBJECT(.\Objects\adc.obj)
+
+line level    source
+
+   1          #include "adc.h"
+   2          #include "stc8a8k64d4.h"
+   3          #include "delay.h"
+   4          #include "oled.h"
+   5          float vcc;
+   6          void ADC_init()    //ADC初始化函数
+   7          { 
+   8   1        ADC_RES=0;                                 //清空结果寄存器高8位
+   9   1        ADC_RESL=0;                                //清空结果寄存器低8位
+  10   1          ADC_CONTR |= 0x80;                         //使能ADC模块
+  11   1        ADCCFG = 0x20 | (16-4);                //选择数据输出格式为低8位+高4位P1M0 &= ~0x80; P1M1 |= 0x80;   
+  12   1      }
+  13          int ADCRead()  
+  14          {  
+  15   1          int res;  
+  16   1          ADC_CONTR=0xC7;// _nop_();
+  17   1        _nop_();
+  18   1        _nop_();
+  19   1        while(!(ADC_CONTR & 0x20));                //等待ADC转换完成
+  20   1        ADC_CONTR &= ~0x20;                        //清除ADC标志
+  21   1        res = ADC_RES*256+ADC_RESL;                  //结果转换
+  22   1        return res;
+  23   1      }
+  24          void powershow()
+  25          {
+  26   1        int res;
+  27   1        Delay_1ms(1000);
+  28   1        res = ADCRead();
+  29   1        vcc = (res+1.33)/270.5f;
+  30   1        OLED_ShowString(0,7,"Vcc:",12); 
+  31   1        OLED_ShowFloat(40,7,vcc,12);
+  32   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    134    ----
+   CONSTANT SIZE    =      5    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =      4    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

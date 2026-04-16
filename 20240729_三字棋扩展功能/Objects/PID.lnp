@@ -1,0 +1,13 @@
+".\Objects\mainfile.obj",
+".\Objects\timer.obj",
+".\Objects\oled.obj",
+".\Objects\Steer.obj",
+".\Objects\uart.obj",
+".\Objects\Delay.obj",
+".\Objects\carfunction.obj",
+".\Objects\portinit.obj",
+".\Objects\motor.obj",
+".\Objects\intn.obj" 
+TO ".\Objects\PID" REGFILE (.\Objects\PID.ORC) 
+PRINT(".\Listings\PID.m51") RAMSIZE(256) 
+DISABLEWARNING (16) 

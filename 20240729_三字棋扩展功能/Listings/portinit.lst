@@ -1,0 +1,71 @@
+C51 COMPILER V9.59.0.0   PORTINIT                                                          08/01/2024 12:07:40 PAGE 1   
+
+
+C51 COMPILER V9.59.0.0, COMPILATION OF MODULE PORTINIT
+OBJECT MODULE PLACED IN .\Objects\portinit.obj
+COMPILER INVOKED BY: D:\Keil\C51\BIN\C51.EXE portinit.c COMPACT OPTIMIZE(7,SPEED) REGFILE(.\Objects\PID.ORC) BROWSE PRIN
+                    -T(.\Listings\portinit.lst) TABS(2) OBJECT(.\Objects\portinit.obj)
+
+line level    source
+
+   1          //ÓÃÓÚ¶Ë¿Ú³õÊ¼»¯
+   2          #include "portinit.h"
+   3          #include "stc8a8k64d4.h"
+   4          
+   5          void Port_Init(void){
+   6   1        /*--------I/O port setup---*/
+   7   1        /*  PxM1  PxM0       MODEl    */
+   8   1        /*    0     0     ×¼Ë«Ïò¿Ú    */
+   9   1        /*    0     1     Ç¿ÍÆÍìÊä³ö  */
+  10   1        /*    1     0     ¸ß×èÊäÈë    */
+  11   1        /*    1     1     ¿ªÂ©Êä³ö   */
+  12   1        /*---------------------------*/
+  13   1        
+  14   1        P7M1 = 0x00;
+  15   1        P7M0 = 0x00; /*P7 ×¼Ë«Ïò¿Ú*/
+  16   1        P6M1 = 0x00;
+  17   1        P6M0 = 0x00; /*P6 ×¼Ë«Ïò¿Ú*/
+  18   1        P5M1 = 0x08;
+  19   1        P5M0 = 0x08; /*P5.7-P5.6, ×¼Ë«Ïò¿Ú,P5.5/F2key,×¼Ë«Ïò¿Ú;P5.4/F1key,×¼Ë«Ïò¿Ú;P5.3:¿ªÂ©Êä³ö(TXD4_2);P5.2:×¼Ë
+             -«Ïò¿Ú(RXD4_2);*/
+  20   1        /*P5.1/F4key,×¼Ë«Ïò¿Ú;P5.0:×¼Ë«Ïò¿Ú(RXD3_2)*/
+  21   1        P4M1 = 0x00;
+  22   1        P4M0 = 0xff; /*P4¿Ú:Ç¿ÍÆÍìÊä³ö(Çý¶¯µç»ú)*/
+  23   1        P3M1 = 0x00;
+  24   1        P3M0 = 0x00; /*P3 ×¼Ë«Ïò¿Ú;F3key=P3 ^ 5;*/
+  25   1        P2M1 = 0x00;
+  26   1        P2M0 = 0x96; /*P2.7(PWM2-2),P2.4(PWM5),P2.2(PWM4),P2.1(PWM3),Ç¿ÍÆÍìÊä³ö(Çý¶¯Êý×Ö¶æµç);P2ÆäÓà¿Ú£º×¼Ë«Ïò¿Ú*
+             -/
+  27   1        P1M1 = 0x00;
+  28   1        P1M0 = 0x00; /*P1 ×¼Ë«Ïò¿Ú*/
+  29   1        P0M1 = 0x00;
+  30   1        P0M0 = 0xc0; /*P0.7(PWM6-2),P0.6(PWM7-2),Ç¿ÍÆÍìÊä³ö(Çý¶¯Êý×Ö¶æµç);P0.5-P0.0:×¼Ë«Ïò¿Ú*/
+  31   1        // Çå³ýP1M0ÖÐP1.7µÄÎ»£¬Í¨³£ÉèÖÃÎª0ÒÔÑ¡ÔñÊäÈëÄ£Ê½  
+  32   1        P1M0 &= ~(1 << 7);  
+  33   1        // ÉèÖÃP1M1ÖÐP1.7µÄÎ»£¬Í¨³£ÉèÖÃÎª1ÒÔÑ¡Ôñ¸ß×èÊäÈëÄ£Ê½  
+  34   1        P1M1 |= (1 << 7);
+  35   1        
+  36   1        P1M0 &=0xfe;P1M1&=0xfe;     //P1.0ÉèÖÃÎª×¼Ë«Ïò¿Ú  
+  37   1        P1M0 &=0xfd;P1M1&=0xfd;     //P1.1ÉèÖÃÎª×¼Ë«Ïò¿Ú
+  38   1        P4M1 &= 0xf0;
+  39   1        P4M0 |= 0x0f; //P4.0 4.1 4.2 4.3ÉèÖÃÎªÇ¿ÍÆÍìÊä³ö
+  40   1        P0M1 =0x00;P0M0 =0xff; //P0¿ÚÉèÖÃÎªÇ¿ÍÆÍì
+  41   1      }
+  42          
+  43          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     68    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+C51 COMPILER V9.59.0.0   PORTINIT                                                          08/01/2024 12:07:40 PAGE 2   
+
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
